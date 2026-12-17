@@ -8,6 +8,8 @@ import {
   listUserDocuments,
 } from "@/server/services/document.service";
 
+export const maxDuration = 60;
+
 export const GET = route({ auth: true }, async ({ user }) => {
   const documents = await listUserDocuments(user!.id);
   return NextResponse.json({ documents });

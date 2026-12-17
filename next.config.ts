@@ -16,8 +16,29 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
-  output: "standalone",
-  serverExternalPackages: ["playwright", "unpdf", "bcryptjs"],
+  ...(process.env.VERCEL ? {} : { output: "standalone" }),
+  serverExternalPackages: [
+    "playwright",
+    "playwright-core",
+    "@sparticuz/chromium",
+    "unpdf",
+    "bcryptjs",
+  ],
+  outputFileTracingIncludes: {
+    "/api/materials/[id]/pdf": [
+      "./public/vendor/**/*",
+      "./node_modules/@sparticuz/chromium/**/*",
+    ],
+  },
+  outputFileTracingExcludes: {
+    "/api/**/*": [
+      "./node_modules/playwright/.local-browsers/**",
+      "./node_modules/playwright-core/.local-browsers/**",
+      "./node_modules/.cache/**",
+      "./test-results/**",
+      "./playwright-report/**",
+    ],
+  },
   images: {
     remotePatterns: [
       {

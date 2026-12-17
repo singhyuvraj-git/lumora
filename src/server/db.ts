@@ -5,9 +5,16 @@ const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
+const runtimeDbUrl =
+  process.env.DATABASE_URL_POOLED?.trim() ||
+  process.env.POSTGRES_PRISMA_URL?.trim() ||
+  process.env.DATABASE_URL?.trim() ||
+  undefined;
+
 export const prisma =
   globalForPrisma.prisma ??
   new PrismaClient({
+    ...(runtimeDbUrl ? { datasourceUrl: runtimeDbUrl } : {}),
     log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
   });
 

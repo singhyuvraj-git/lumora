@@ -59,17 +59,33 @@ function assertSameOrigin(req: NextRequest) {
     throw new AppError("FORBIDDEN", "Invalid request origin.");
   }
 
+  const allowedHosts = new Set<string>();
   const appUrl = process.env.APP_URL;
-  let expectedHost = req.headers.get("host") || "";
   if (appUrl) {
     try {
-      expectedHost = new URL(appUrl).host;
+      allowedHosts.add(new URL(appUrl).host);
     } catch {
-      // fall back to host header
+      // ignore invalid APP_URL
     }
   }
+  for (const envHost of [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ]) {
+    const clean = envHost?.trim();
+    if (clean) allowedHosts.add(clean);
+  }
 
-  if (expectedHost && originHost !== expectedHost) {
+  const reqHost = req.headers.get("host")?.trim();
+  const fwdHost = req.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+
+  if (allowedHosts.size === 0 || process.env.VERCEL) {
+    if (reqHost) allowedHosts.add(reqHost);
+    if (fwdHost) allowedHosts.add(fwdHost);
+  }
+
+  if (allowedHosts.size > 0 && !allowedHosts.has(originHost)) {
     throw new AppError("FORBIDDEN", "Cross-origin request blocked.");
   }
 }

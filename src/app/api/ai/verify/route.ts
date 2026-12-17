@@ -11,6 +11,8 @@ import {
 } from "@/server/ai/registry";
 import { AIProviderError, type AIProvider } from "@/server/ai/types";
 
+export const maxDuration = 60;
+
 const verifySchema = z.object({
   provider: z
     .enum(["groq", "gemini", "openai", "anthropic", "openai-compatible"])

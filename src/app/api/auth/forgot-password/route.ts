@@ -43,10 +43,16 @@ export const POST = route(
         },
       });
 
-      const appUrl = (process.env.APP_URL || "http://localhost:3000").replace(
-        /\/$/,
-        ""
-      );
+      const fallbackVercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : null;
+      const appUrl = (
+        process.env.APP_URL ||
+        fallbackVercelUrl ||
+        "http://localhost:3000"
+      ).replace(/\/$/, "");
       const resetUrl = `${appUrl}/reset-password?token=${encodeURIComponent(rawToken)}`;
 
       const res = await sendPasswordResetEmail({

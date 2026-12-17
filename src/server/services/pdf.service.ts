@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { randomUUID } from "node:crypto";
-import { chromium, type Browser } from "playwright";
+import type { Browser } from "playwright-core";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
@@ -20,17 +20,59 @@ const globalForBrowser = globalThis as unknown as {
   lumoraPdfBrowserPromise?: Promise<Browser>;
 };
 
+async function launchChromiumBrowser(): Promise<Browser> {
+  const isServerless = Boolean(
+    process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+  );
+
+  if (isServerless) {
+    const chromiumPkg = await import("@sparticuz/chromium");
+    const { chromium: pwCore } = await import("playwright-core");
+    const executablePath = await chromiumPkg.default.executablePath();
+    return pwCore.launch({
+      args: [
+        ...chromiumPkg.default.args,
+        "--no-sandbox",
+        "--disable-setuid-sandbox",
+      ],
+      executablePath,
+      headless: true,
+    });
+  }
+
+  try {
+    const { chromium } = await import("playwright");
+    return await chromium.launch({
+      headless: true,
+      args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    });
+  } catch (localErr) {
+    if (process.platform === "linux") {
+      const chromiumPkg = await import("@sparticuz/chromium");
+      const { chromium: pwCore } = await import("playwright-core");
+      const executablePath = await chromiumPkg.default.executablePath();
+      return pwCore.launch({
+        args: [
+          ...chromiumPkg.default.args,
+          "--no-sandbox",
+          "--disable-setuid-sandbox",
+        ],
+        executablePath,
+        headless: true,
+      });
+    }
+    throw localErr;
+  }
+}
+
 async function getBrowser(): Promise<Browser> {
   if (!globalForBrowser.lumoraPdfBrowserPromise) {
-    globalForBrowser.lumoraPdfBrowserPromise = chromium
-      .launch({
-        headless: true,
-        args: ["--no-sandbox", "--disable-setuid-sandbox"],
-      })
-      .catch((err) => {
+    globalForBrowser.lumoraPdfBrowserPromise = launchChromiumBrowser().catch(
+      (err) => {
         delete globalForBrowser.lumoraPdfBrowserPromise;
         throw err;
-      });
+      }
+    );
   }
   const browser = await globalForBrowser.lumoraPdfBrowserPromise;
   if (!browser.isConnected()) {
