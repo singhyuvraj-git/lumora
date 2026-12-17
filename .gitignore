@@ -12,6 +12,12 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
+/blob-report/
+
+# copied vendor assets (regenerated automatically on `npm install` postinstall)
+/public/vendor/
 
 # next.js
 /.next/
@@ -30,8 +36,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files (never commit real secrets; keep .env.example tracked)
+.env
+.env.*
+!.env.example
 
 # vercel
 .vercel
