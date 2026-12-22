@@ -3,9 +3,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { Monitor, Moon, Sun } from "lucide-react";
 import { apiFetch, ApiClientError } from "@/lib/api-client";
 import { MATERIAL_FORMAT_OPTIONS, OBJECTIVE_OPTIONS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import {
+  useTheme,
+  type ThemePreference,
+} from "@/components/providers/theme-provider";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,6 +25,7 @@ export function PreferencesForm({
   };
 }) {
   const router = useRouter();
+  const { theme, setTheme } = useTheme();
   const [learningMode, setLearningMode] = useState(initial.learningMode);
   const [objective, setObjective] = useState(initial.objective);
   const [preferredFormats, setPreferredFormats] = useState<string[]>(
@@ -52,12 +58,77 @@ export function PreferencesForm({
     }
   }
 
+  const THEME_OPTIONS: {
+    value: ThemePreference;
+    label: string;
+    description: string;
+    icon: typeof Sun;
+  }[] = [
+    {
+      value: "light",
+      label: "Light",
+      description: "Warm paper editorial theme",
+      icon: Sun,
+    },
+    {
+      value: "dark",
+      label: "Dark",
+      description: "Low-glare slate theme for night study",
+      icon: Moon,
+    },
+    {
+      value: "system",
+      label: "System",
+      description: "Follow your device preference",
+      icon: Monitor,
+    },
+  ];
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Learning Mode &amp; Formats</CardTitle>
-      </CardHeader>
-      <CardContent>
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Appearance</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {THEME_OPTIONS.map((opt) => {
+              const Icon = opt.icon;
+              const active = theme === opt.value;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setTheme(opt.value)}
+                  className={cn(
+                    "rounded-xl border p-4 text-left transition-all cursor-pointer",
+                    active
+                      ? "border-teal bg-teal-soft/60 ring-1 ring-teal"
+                      : "border-border hover:bg-paper-warm"
+                  )}
+                >
+                  <div className="flex items-center gap-2 font-semibold text-sm text-ink">
+                    <Icon className="h-4 w-4 text-teal" />
+                    {opt.label}
+                  </div>
+                  <p className="text-xs text-muted mt-1 leading-relaxed">
+                    {opt.description}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-xs text-muted mt-3">
+            Saved immediately on this browser.
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Learning Mode &amp; Formats</CardTitle>
+        </CardHeader>
+        <CardContent>
         <form onSubmit={handleSave} className="space-y-6">
           <div className="space-y-2">
             <Label>Learning mode</Label>
@@ -119,7 +190,7 @@ export function PreferencesForm({
                     name="pref-obj"
                     checked={objective === opt.value}
                     onChange={() => setObjective(opt.value)}
-                    className="mt-1 accent-[#0E6E6E]"
+                    className="mt-1 accent-teal"
                   />
                   <div>
                     <div className="text-sm font-medium">{opt.label}</div>
@@ -161,5 +232,6 @@ export function PreferencesForm({
         </form>
       </CardContent>
     </Card>
+    </div>
   );
 }

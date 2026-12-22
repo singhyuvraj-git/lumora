@@ -9,9 +9,9 @@ const badgeVariants = cva(
       variant: {
         default: "bg-paper-warm text-ink border border-border",
         teal: "bg-teal-soft text-teal",
-        saffron: "bg-saffron-soft text-[#9B5E0B]",
-        success: "bg-success-soft text-[#25733E]",
-        danger: "bg-danger-soft text-[#A82E2E]",
+        saffron: "bg-saffron-soft text-saffron-text",
+        success: "bg-success-soft text-success-text",
+        danger: "bg-danger-soft text-danger-text",
         info: "bg-info-soft text-info",
         muted: "bg-paper-warm text-muted",
       },

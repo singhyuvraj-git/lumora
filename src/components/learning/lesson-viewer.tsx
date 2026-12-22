@@ -275,7 +275,7 @@ export function LessonViewer({
                   initial={{ scale: 0.5, opacity: 0 }}
                   animate={{ scale: [0.8, 1.15, 1], opacity: 1 }}
                   transition={{ duration: 0.4 }}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-success text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-success text-teal-fg"
                 >
                   <CheckCircle2 className="h-5 w-5" />
                 </motion.div>

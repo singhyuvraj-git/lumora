@@ -28,7 +28,7 @@ export function HeroVisual() {
         >
           <motion.path
             d="M 16 62 C 95 62, 115 22, 195 22 C 275 22, 295 54, 384 20"
-            stroke="#0E6E6E"
+            stroke="var(--color-teal)"
             strokeWidth="3"
             strokeLinecap="round"
             strokeDasharray="6 6"
@@ -36,9 +36,9 @@ export function HeroVisual() {
             animate={{ pathLength: 1 }}
             transition={{ duration: 1.2, ease: "easeOut" }}
           />
-          <circle cx="16" cy="62" r="6" fill="#0E6E6E" />
-          <circle cx="195" cy="22" r="6" fill="#0E6E6E" />
-          <circle cx="384" cy="20" r="7" fill="#F2A541" />
+          <circle cx="16" cy="62" r="6" fill="var(--color-teal)" />
+          <circle cx="195" cy="22" r="6" fill="var(--color-teal)" />
+          <circle cx="384" cy="20" r="7" fill="var(--color-saffron)" />
         </svg>
 
         <div className="rounded-2xl bg-paper p-4 border border-border text-sm text-ink-soft leading-relaxed space-y-2">
@@ -102,7 +102,7 @@ export function AdaptationPreview() {
             className={cn(
               "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-colors cursor-pointer",
               tab === "SCHOOL"
-                ? "bg-teal text-white"
+                ? "bg-teal text-teal-fg"
                 : "text-ink-soft hover:text-ink"
             )}
           >
@@ -115,7 +115,7 @@ export function AdaptationPreview() {
             className={cn(
               "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-colors cursor-pointer",
               tab === "COLLEGE"
-                ? "bg-teal text-white"
+                ? "bg-teal text-teal-fg"
                 : "text-ink-soft hover:text-ink"
             )}
           >

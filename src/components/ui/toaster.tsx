@@ -8,9 +8,9 @@ export function Toaster() {
       position="bottom-right"
       toastOptions={{
         style: {
-          background: "#FFFFFF",
-          color: "#1B1F3B",
-          border: "1px solid #E7E2D9",
+          background: "var(--color-surface)",
+          color: "var(--color-ink)",
+          border: "1px solid var(--color-border)",
           borderRadius: "14px",
         },
       }}

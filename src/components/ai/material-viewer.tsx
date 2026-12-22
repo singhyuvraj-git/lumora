@@ -137,7 +137,7 @@ export function MaterialViewer({ material }: MaterialViewerProps) {
 
       {material.provider === "mock" && (
         <div className="flex items-center gap-2 rounded-xl border border-saffron/40 bg-saffron-soft px-3.5 py-2.5 text-xs text-ink">
-          <FlaskConical className="h-4 w-4 text-[#9B5E0B] shrink-0" />
+          <FlaskConical className="h-4 w-4 text-saffron-text shrink-0" />
           <span>
             Generated with the local <strong>Mock AI provider</strong>. Add a real
             AI key in <code className="font-mono">.env</code> for authentic academic explanations.
@@ -614,7 +614,7 @@ function FlashcardsViewer({ content }: { content: Record<string, unknown> }) {
         </span>
         <div className="flex gap-3">
           <span className="text-success font-medium">Knew it: {knewCount}</span>
-          <span className="text-[#9B5E0B] font-medium">
+          <span className="text-saffron-text font-medium">
             Review again: {reviewCount}
           </span>
         </div>

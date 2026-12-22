@@ -23,7 +23,7 @@ export function SettingsNav() {
             className={cn(
               "rounded-xl px-3.5 py-2 text-sm font-medium transition-colors",
               active
-                ? "bg-teal text-white"
+                ? "bg-teal text-teal-fg"
                 : "bg-paper-warm text-ink-soft hover:text-ink"
             )}
           >

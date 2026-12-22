@@ -12,13 +12,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-teal text-white hover:bg-teal-hover shadow-sm",
+          "bg-teal text-teal-fg hover:bg-teal-hover shadow-sm",
         secondary:
-          "bg-paper-warm text-ink border border-border hover:bg-[#EDE6D8]",
+          "bg-paper-warm text-ink border border-border hover:bg-paper-warm-hover",
         outline:
           "bg-surface text-ink border border-border hover:bg-paper-warm",
         ghost: "text-ink hover:bg-paper-warm",
-        danger: "bg-danger text-white hover:bg-[#BE3939] shadow-sm",
+        danger: "bg-danger text-danger-fg hover:bg-danger-hover shadow-sm",
         link: "text-teal underline-offset-4 hover:underline p-0 h-auto",
       },
       size: {
