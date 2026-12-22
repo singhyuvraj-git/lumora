@@ -1,24 +1,35 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-paper: #FBF8F3;
   --color-paper-warm: #F5F0E6;
+  --color-paper-warm-hover: #EDE6D8;
   --color-surface: #FFFFFF;
   --color-ink: #1B1F3B;
   --color-ink-soft: #363B59;
   --color-teal: #0E6E6E;
   --color-teal-hover: #0B5858;
   --color-teal-soft: #E6F2F2;
+  --color-teal-fg: #FFFFFF;
   --color-saffron: #F2A541;
   --color-saffron-soft: #FDF3E3;
+  --color-saffron-text: #9B5E0B;
   --color-success: #3BA55C;
   --color-success-soft: #EBF7EF;
+  --color-success-text: #25733E;
   --color-danger: #D64545;
+  --color-danger-hover: #BE3939;
   --color-danger-soft: #FBECEC;
+  --color-danger-text: #A82E2E;
+  --color-danger-fg: #FFFFFF;
   --color-info: #4C5FD5;
   --color-info-soft: #EDF0FB;
   --color-muted: #6B6F80;
   --color-border: #E7E2D9;
+  --color-code-bg: #1B1F3B;
+  --color-code-fg: #FBF8F3;
 
   --font-serif: "Fraunces Variable", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -28,8 +39,43 @@
   --shadow-lift: 0 4px 12px rgba(27, 31, 59, 0.06), 0 16px 32px -12px rgba(27, 31, 59, 0.12);
 }
 
+.dark {
+  color-scheme: dark;
+  --color-paper: #0F1419;
+  --color-paper-warm: #171E26;
+  --color-paper-warm-hover: #212B36;
+  --color-surface: #151C24;
+  --color-ink: #EEF1F4;
+  --color-ink-soft: #C7D0DA;
+  --color-teal: #2FB3B3;
+  --color-teal-hover: #42C5C5;
+  --color-teal-soft: #133033;
+  --color-teal-fg: #071616;
+  --color-saffron: #F2A541;
+  --color-saffron-soft: #332510;
+  --color-saffron-text: #F7C272;
+  --color-success: #45B96B;
+  --color-success-soft: #132C1E;
+  --color-success-text: #7BE09B;
+  --color-danger: #E86A6A;
+  --color-danger-hover: #F08080;
+  --color-danger-soft: #34181A;
+  --color-danger-text: #F6A4A4;
+  --color-danger-fg: #1A0707;
+  --color-info: #7E92F2;
+  --color-info-soft: #192140;
+  --color-muted: #93A0AE;
+  --color-border: #26313D;
+  --color-code-bg: #0A0E12;
+  --color-code-fg: #E6EDF3;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -12px rgba(0, 0, 0, 0.55);
+  --shadow-lift: 0 4px 12px rgba(0, 0, 0, 0.45), 0 16px 32px -12px rgba(0, 0, 0, 0.65);
+}
+
 @layer base {
   html {
+    color-scheme: light;
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -134,8 +180,9 @@
 .lumora-prose pre {
   margin: 1em 0;
   padding: 1rem;
-  background: #1B1F3B;
-  color: #FBF8F3;
+  background: var(--color-code-bg);
+  color: var(--color-code-fg);
+  border: 1px solid var(--color-border);
   border-radius: 0.875rem;
   overflow-x: auto;
   font-size: 0.875rem;
@@ -176,4 +223,8 @@
   color: var(--color-teal);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.dark .katex {
+  color: var(--color-ink);
 }

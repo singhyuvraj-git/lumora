@@ -597,7 +597,7 @@ export function RegisterForm({
                           className={cn(
                             "inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer",
                             active
-                              ? "border-teal bg-teal text-white"
+                              ? "border-teal bg-teal text-teal-fg"
                               : "border-border bg-surface text-ink hover:bg-paper-warm"
                           )}
                         >
@@ -613,7 +613,7 @@ export function RegisterForm({
                           key={sub}
                           type="button"
                           onClick={() => toggleSubject(sub)}
-                          className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium border border-teal bg-teal text-white cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium border border-teal bg-teal text-teal-fg cursor-pointer"
                         >
                           <Check className="h-3 w-3" />
                           {sub}
@@ -663,7 +663,7 @@ export function RegisterForm({
                           value={opt.value}
                           checked={objective === opt.value}
                           onChange={() => setObjective(opt.value)}
-                          className="mt-1 accent-[#0E6E6E]"
+                          className="mt-1 accent-teal"
                         />
                         <div>
                           <div className="text-sm font-medium text-ink">

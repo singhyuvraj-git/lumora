@@ -240,7 +240,7 @@ export function DoubtPanel({
               key={m.id}
               className={
                 m.role === "USER"
-                  ? "ml-8 rounded-2xl bg-teal text-white px-3.5 py-2 text-xs"
+                  ? "ml-8 rounded-2xl bg-teal text-teal-fg px-3.5 py-2 text-xs"
                   : "rounded-2xl border border-border bg-paper/60 px-3.5 py-2.5 text-xs"
               }
             >

@@ -200,7 +200,7 @@ export function WordScrambleGame() {
 /* -------------------------------------------------------------------------- */
 const PADS = [
   { id: 0, label: "Teal", base: "bg-[#0E6E6E]/25", lit: "bg-[#0E6E6E] text-white" },
-  { id: 1, label: "Saffron", base: "bg-[#F2A541]/25", lit: "bg-[#F2A541] text-ink" },
+  { id: 1, label: "Saffron", base: "bg-[#F2A541]/25", lit: "bg-[#F2A541] text-[#1B1F3B]" },
   { id: 2, label: "Indigo", base: "bg-[#4C5FD5]/25", lit: "bg-[#4C5FD5] text-white" },
   { id: 3, label: "Emerald", base: "bg-[#3BA55C]/25", lit: "bg-[#3BA55C] text-white" },
 ];

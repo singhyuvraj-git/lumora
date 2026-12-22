@@ -288,7 +288,7 @@ export function QuizPlayer({
                     className={cn(
                       "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold",
                       chosen
-                        ? "border-teal bg-teal text-white"
+                        ? "border-teal bg-teal text-teal-fg"
                         : "border-border text-muted"
                     )}
                   >

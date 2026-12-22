@@ -119,7 +119,7 @@ export function BreakHub({
         <Card className="border-saffron/50 bg-saffron-soft">
           <CardContent className="p-4 flex flex-wrap items-center justify-between gap-3 text-sm">
             <div className="flex items-center gap-2.5">
-              <Timer className="h-5 w-5 text-[#9B5E0B]" />
+              <Timer className="h-5 w-5 text-saffron-text" />
               <span>
                 You currently have an active Focus session running. Complete or
                 pause your focus block before starting a game!
@@ -166,7 +166,7 @@ export function BreakHub({
           {limitReached && (
             <div className="rounded-xl border border-saffron/40 bg-saffron-soft/60 p-3.5 text-xs space-y-2 mt-2">
               <div className="flex items-center gap-2 font-semibold text-ink">
-                <AlertTriangle className="h-4 w-4 text-[#9B5E0B]" />
+                <AlertTriangle className="h-4 w-4 text-saffron-text" />
                 <span>Daily break limit reached — ready to jump back in?</span>
               </div>
               {status.nextTask ? (

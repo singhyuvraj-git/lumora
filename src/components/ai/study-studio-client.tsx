@@ -450,7 +450,7 @@ export function StudyStudioClient({
                               className={cn(
                                 "rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer",
                                 active
-                                  ? "border-teal bg-teal text-white"
+                                  ? "border-teal bg-teal text-teal-fg"
                                   : "border-border bg-surface hover:bg-paper-warm"
                               )}
                             >
@@ -505,7 +505,7 @@ export function StudyStudioClient({
                     className={cn(
                       "rounded-lg px-2.5 py-1 cursor-pointer",
                       mode === "EXAM"
-                        ? "bg-teal text-white"
+                        ? "bg-teal text-teal-fg"
                         : "text-muted hover:text-ink"
                     )}
                   >
@@ -517,7 +517,7 @@ export function StudyStudioClient({
                     className={cn(
                       "rounded-lg px-2.5 py-1 cursor-pointer",
                       mode === "EXPLORATION"
-                        ? "bg-saffron text-ink font-semibold"
+                        ? "bg-saffron text-[#1B1F3B] font-semibold"
                         : "text-muted hover:text-ink"
                     )}
                   >
@@ -597,7 +597,7 @@ export function StudyStudioClient({
                           className={cn(
                             "mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border",
                             active
-                              ? "border-teal bg-teal text-white"
+                              ? "border-teal bg-teal text-teal-fg"
                               : "border-border"
                           )}
                         >
@@ -770,7 +770,7 @@ export function StudyStudioClient({
                       key={m.id}
                       className={
                         m.role === "USER"
-                          ? "ml-auto max-w-[85%] rounded-2xl bg-teal text-white px-4 py-2.5 text-sm"
+                          ? "ml-auto max-w-[85%] rounded-2xl bg-teal text-teal-fg px-4 py-2.5 text-sm"
                           : "max-w-[92%] rounded-2xl border border-border bg-paper/70 px-4 py-3 text-sm"
                       }
                     >

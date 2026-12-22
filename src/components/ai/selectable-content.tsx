@@ -202,7 +202,7 @@ export function SelectableContent({
               setTrigger(null);
               window.getSelection()?.removeAllRanges();
             }}
-            className="fixed z-50 inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-paper shadow-lg hover:bg-teal transition-colors cursor-pointer"
+            className="fixed z-50 inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-paper shadow-lg hover:bg-teal hover:text-teal-fg transition-colors cursor-pointer"
           >
             <Sparkles className="h-3.5 w-3.5 text-saffron" />
             Explain this

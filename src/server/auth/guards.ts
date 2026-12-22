@@ -1,14 +1,15 @@
 import "server-only";
+import { cache } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getSessionFromCookie } from "./session";
 import { safeNext } from "@/lib/utils";
 
-export async function getSessionUser() {
+export const getSessionUser = cache(async () => {
   const result = await getSessionFromCookie();
   if (!result) return null;
   return result.user;
-}
+});
 
 export type SessionUser = NonNullable<Awaited<ReturnType<typeof getSessionUser>>>;
 

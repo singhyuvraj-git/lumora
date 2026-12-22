@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { useTheme } from "@/components/providers/theme-provider";
 
 export function MermaidDiagram({ code }: { code: string }) {
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
   const rawId = useId();
-  const safeId = `lumora-mermaid-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const safeId = `lumora-mermaid-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}-${isDark ? "d" : "l"}`;
   const [svg, setSvg] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -18,15 +21,34 @@ export function MermaidDiagram({ code }: { code: string }) {
           startOnLoad: false,
           securityLevel: "strict",
           theme: "base",
-          themeVariables: {
-            primaryColor: "#E6F2F2",
-            primaryBorderColor: "#0E6E6E",
-            primaryTextColor: "#1B1F3B",
-            lineColor: "#0E6E6E",
-            secondaryColor: "#FDF3E3",
-            tertiaryColor: "#FBF8F3",
-            fontFamily: "Inter Variable, sans-serif",
-          },
+          themeVariables: isDark
+            ? {
+                primaryColor: "#133033",
+                primaryBorderColor: "#2FB3B3",
+                primaryTextColor: "#EEF1F4",
+                lineColor: "#2FB3B3",
+                secondaryColor: "#332510",
+                secondaryTextColor: "#EEF1F4",
+                tertiaryColor: "#171E26",
+                tertiaryTextColor: "#EEF1F4",
+                background: "#151C24",
+                mainBkg: "#133033",
+                nodeBorder: "#2FB3B3",
+                clusterBkg: "#171E26",
+                clusterBorder: "#26313D",
+                titleColor: "#EEF1F4",
+                edgeLabelBackground: "#151C24",
+                fontFamily: "Inter Variable, sans-serif",
+              }
+            : {
+                primaryColor: "#E6F2F2",
+                primaryBorderColor: "#0E6E6E",
+                primaryTextColor: "#1B1F3B",
+                lineColor: "#0E6E6E",
+                secondaryColor: "#FDF3E3",
+                tertiaryColor: "#FBF8F3",
+                fontFamily: "Inter Variable, sans-serif",
+              },
         });
         const { svg: rendered } = await mermaid.render(safeId, code);
         if (!cancelled) {
@@ -45,7 +67,7 @@ export function MermaidDiagram({ code }: { code: string }) {
     return () => {
       cancelled = true;
     };
-  }, [code, safeId]);
+  }, [code, safeId, isDark]);
 
   if (failed) {
     return (

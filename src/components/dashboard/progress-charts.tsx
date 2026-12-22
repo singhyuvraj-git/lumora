@@ -12,6 +12,7 @@ import {
   YAxis,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useTheme } from "@/components/providers/theme-provider";
 
 export function ProgressCharts({
   weeklyData,
@@ -20,6 +21,17 @@ export function ProgressCharts({
   weeklyData: { date: string; lessonMinutes: number; focusMinutes: number }[];
   quizData: { attempt: string; label: string; percentage: number }[];
 }) {
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
+  const gridColor = isDark ? "#26313D" : "#E7E2D9";
+  const tickColor = isDark ? "#93A0AE" : "#6B6F80";
+  const tealColor = isDark ? "#2FB3B3" : "#0E6E6E";
+  const tooltipStyle = {
+    backgroundColor: isDark ? "#151C24" : "#FFFFFF",
+    borderColor: gridColor,
+    borderRadius: "12px",
+    color: isDark ? "#EEF1F4" : "#1B1F3B",
+  };
   const hasAnyTime = weeklyData.some(
     (d) => d.lessonMinutes > 0 || d.focusMinutes > 0
   );
@@ -42,14 +54,14 @@ export function ProgressCharts({
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={weeklyData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E7E2D9" />
-                  <XAxis dataKey="date" tick={{ fontSize: 11 }} />
-                  <YAxis tick={{ fontSize: 11 }} />
-                  <Tooltip />
+                  <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
+                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: tickColor }} stroke={gridColor} />
+                  <YAxis tick={{ fontSize: 11, fill: tickColor }} stroke={gridColor} />
+                  <Tooltip contentStyle={tooltipStyle} />
                   <Bar
                     dataKey="lessonMinutes"
                     name="Lesson reading"
-                    fill="#0E6E6E"
+                    fill={tealColor}
                     radius={[6, 6, 0, 0]}
                   />
                   <Bar
@@ -79,17 +91,17 @@ export function ProgressCharts({
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={quizData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E7E2D9" />
-                  <XAxis dataKey="attempt" tick={{ fontSize: 11 }} />
-                  <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
-                  <Tooltip />
+                  <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
+                  <XAxis dataKey="attempt" tick={{ fontSize: 11, fill: tickColor }} stroke={gridColor} />
+                  <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: tickColor }} stroke={gridColor} />
+                  <Tooltip contentStyle={tooltipStyle} />
                   <Line
                     type="monotone"
                     dataKey="percentage"
                     name="Score %"
-                    stroke="#0E6E6E"
+                    stroke={tealColor}
                     strokeWidth={2.5}
-                    dot={{ r: 4, fill: "#0E6E6E" }}
+                    dot={{ r: 4, fill: tealColor }}
                   />
                 </LineChart>
               </ResponsiveContainer>

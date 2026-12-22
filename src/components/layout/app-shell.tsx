@@ -25,6 +25,7 @@ import {
 import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -219,7 +220,7 @@ export function AppShell({
                 className={cn(
                   "rounded-lg px-2.5 py-1 transition-colors cursor-pointer",
                   mode === "EXAM"
-                    ? "bg-teal text-white"
+                    ? "bg-teal text-teal-fg"
                     : "text-muted hover:text-ink"
                 )}
               >
@@ -232,13 +233,16 @@ export function AppShell({
                 className={cn(
                   "rounded-lg px-2.5 py-1 transition-colors cursor-pointer",
                   mode === "EXPLORATION"
-                    ? "bg-saffron text-ink font-semibold"
+                    ? "bg-saffron text-[#1B1F3B] font-semibold"
                     : "text-muted hover:text-ink"
                 )}
               >
                 Explore Mode
               </button>
             </div>
+
+            {/* Theme Toggle */}
+            <ThemeToggle variant="outline" className="h-9 w-9" />
 
             {/* Mini Focus Link / Live Timer */}
             <Button
@@ -399,7 +403,7 @@ export function AppShell({
                     className={cn(
                       "rounded-lg py-2 text-xs font-medium border cursor-pointer",
                       mode === "EXAM"
-                        ? "bg-teal text-white border-teal"
+                        ? "bg-teal text-teal-fg border-teal"
                         : "border-border text-ink"
                     )}
                   >
@@ -411,7 +415,7 @@ export function AppShell({
                     className={cn(
                       "rounded-lg py-2 text-xs font-medium border cursor-pointer",
                       mode === "EXPLORATION"
-                        ? "bg-saffron text-ink border-saffron font-semibold"
+                        ? "bg-saffron text-[#1B1F3B] border-saffron font-semibold"
                         : "border-border text-ink"
                     )}
                   >
