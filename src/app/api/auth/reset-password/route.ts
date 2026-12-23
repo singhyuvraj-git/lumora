@@ -30,16 +30,28 @@ export const POST = route(
 
     const passwordHash = await hashPassword(body.password);
 
-    await prisma.$transaction([
-      prisma.user.update({
+    await prisma.$transaction(async (tx) => {
+      const claimed = await tx.passwordResetToken.updateMany({
+        where: {
+          id: record.id,
+          usedAt: null,
+          expiresAt: { gt: new Date() },
+        },
+        data: { usedAt: new Date() },
+      });
+
+      if (claimed.count !== 1) {
+        throw new AppError(
+          "VALIDATION",
+          "This password reset link is invalid or has expired. Please request a new one."
+        );
+      }
+
+      await tx.user.update({
         where: { id: record.userId },
         data: { passwordHash },
-      }),
-      prisma.passwordResetToken.update({
-        where: { id: record.id },
-        data: { usedAt: new Date() },
-      }),
-    ]);
+      });
+    });
 
     await deleteAllUserSessions(record.userId);
 
