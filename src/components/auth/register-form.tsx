@@ -40,7 +40,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 
 interface RegisterFormProps {
@@ -264,11 +263,11 @@ export function RegisterForm({
             ))}
           </div>
         </div>
-        <CardTitle className="text-2xl pt-1">
+        <h1 className="font-serif text-2xl font-semibold leading-snug tracking-tight text-ink pt-1">
           {step === 1 && "Create your free Lumora account"}
           {step === 2 && "Tell us where you are studying"}
           {step === 3 && "Personalise your learning"}
-        </CardTitle>
+        </h1>
         <CardDescription>
           {step === 1 &&
             "Everything on Lumora is free for school and college students."}

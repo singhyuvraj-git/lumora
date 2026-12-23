@@ -140,6 +140,12 @@ export function AppShell({
 
   return (
     <div className="min-h-screen bg-paper flex flex-col lg:flex-row">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-teal focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-teal-fg focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-border bg-surface/80 backdrop-blur-sm">
         <div className="flex h-16 items-center px-5 border-b border-border">
@@ -156,6 +162,7 @@ export function AppShell({
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
                   active
@@ -308,7 +315,10 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 max-w-6xl w-full mx-auto">
+        <main
+          id="main-content"
+          className="flex-1 px-4 py-6 sm:px-6 lg:px-8 max-w-6xl w-full mx-auto"
+        >
           {children}
         </main>
       </div>
@@ -331,6 +341,7 @@ export function AppShell({
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex flex-col items-center justify-center rounded-xl py-1.5 text-[11px] font-medium",
                   active ? "text-teal bg-teal-soft/60" : "text-muted"
@@ -343,6 +354,8 @@ export function AppShell({
           })}
           <button
             type="button"
+            aria-label="Open more navigation"
+            aria-expanded={mobileMoreOpen}
             onClick={() => setMobileMoreOpen(true)}
             className="flex flex-col items-center justify-center rounded-xl py-1.5 text-[11px] font-medium text-muted cursor-pointer"
           >
@@ -354,7 +367,12 @@ export function AppShell({
 
       {/* Mobile More Drawer */}
       {mobileMoreOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 bg-ink/40 flex justify-end">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+          className="lg:hidden fixed inset-0 z-50 bg-ink/40 flex justify-end"
+        >
           <div className="w-72 bg-surface h-full p-5 flex flex-col justify-between shadow-xl overflow-y-auto">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-border">

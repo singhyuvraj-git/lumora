@@ -12,7 +12,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 
 interface LoginFormProps {
@@ -71,7 +70,9 @@ export function LoginForm({
   return (
     <Card className="w-full max-w-md">
       <CardHeader>
-        <CardTitle className="text-2xl">Welcome back</CardTitle>
+        <h1 className="font-serif text-2xl font-semibold leading-snug tracking-tight text-ink">
+          Welcome back
+        </h1>
         <CardDescription>
           Log in to continue your lessons, notes, and study goals.
         </CardDescription>
